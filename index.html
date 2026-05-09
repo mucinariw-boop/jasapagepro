@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasaPagePro - Solusi Landing Page Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper.js for Carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+            background-color: #fafafa;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .neo-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        #promoModal, #imageModal {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #6366f1 !important;
+        }
+
+        .testimonial-img {
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 640px) {
+            .hero-title { font-size: 2.5rem !important; line-height: 1.2 !important; }
+            .section-padding { padding-top: 4rem; padding-bottom: 4rem; }
+            .container-custom { padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Lightbox Modal for Testimonials -->
+    <div id="imageModal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4" onclick="closeImageModal()">
+        <button class="absolute top-10 right-10 text-white text-4xl">&times;</button>
+        <img id="modalImg" src="" class="max-h-[90vh] max-w-full rounded-xl shadow-2xl animate__animated animate__zoomIn">
+    </div>
+
+    <!-- Pop-up Early Bird -->
+    <div id="promoModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full overflow-hidden shadow-2xl animate__animated animate__zoomIn relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 z-10 p-2">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="neo-gradient p-8 text-white text-center">
+                <span class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Penawaran Launching</span>
+                <h2 class="text-2xl font-extrabold mt-3">Promo Terbatas! 🚀</h2>
+            </div>
+            <div class="p-8 text-center">
+                <p class="text-slate-600 mb-6 text-sm leading-relaxed">Amankan harga promo <span class="font-bold text-indigo-600">Rp199.000</span> (Normal Rp800rb) sebelum kuota 5 orang pertama habis!</p>
+                <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20mau%20ambil%20Promo%20Early%20Bird%20199rb%20sekarang!" 
+                   class="block w-full neo-gradient text-white font-bold py-4 rounded-2xl shadow-lg active:scale-95 transition-all text-sm uppercase tracking-wide">
+                    Amankan Slot Sekarang
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-4 py-3 md:py-5">
+        <div class="max-w-6xl mx-auto glass-morphism rounded-2xl px-5 h-14 md:h-16 flex items-center justify-between shadow-sm border border-white/50">
+            <div class="text-xl md:text-2xl font-extrabold text-indigo-600 tracking-tighter italic">JasaPagePro<span class="text-pink-500">.</span></div>
+            <div class="hidden md:flex gap-8 font-semibold text-sm text-slate-600">
+                <a href="#problem" class="hover:text-indigo-600 transition-all">Masalah</a>
+                <a href="#benefit" class="hover:text-indigo-600 transition-all">Manfaat</a>
+                <a href="#pricing" class="hover:text-indigo-600 transition-all">Harga</a>
+            </div>
+            <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20ingin%20konsultasi%20GRATIS." 
+               class="neo-gradient text-white px-4 py-2 md:px-5 md:py-2.5 rounded-xl text-[11px] md:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition-all">
+               Konsultasi
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-16 md:pt-48 md:pb-24 px-5 overflow-hidden">
+        <div class="absolute top-10 -left-20 w-64 h-64 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-40 -right-20 w-64 h-64 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="animate__animated animate__fadeInDown">
+                <span class="inline-block px-4 py-1.5 mb-5 text-[10px] md:text-xs font-bold tracking-widest text-indigo-600 uppercase bg-indigo-50 border border-indigo-100 rounded-full">
+                    Landing Page Siap Digunakan
+                </span>
+            </div>
+            <h1 class="hero-title text-3xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight animate__animated animate__fadeInUp">
+                Masih Jualan Lewat Chat Berulang? <br>
+                <span class="text-gradient">Saatnya Punya Portal Jualan Sendiri</span>
+            </h1>
+            <p class="text-base md:text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed animate__animated animate__fadeInUp animate__delay-1s">
+                Landing Page profesional yang bekerja 24 jam untuk UMKM, Kuliner, dan Jasa Lokal agar terlihat lebih terpercaya.
+            </p>
+            <div class="animate__animated animate__fadeInUp animate__delay-1s px-2">
+                <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20ingin%20konsultasi%20GRATIS%20via%20WhatsApp." 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 neo-gradient text-white text-base md:text-lg font-extrabold px-8 py-4 md:px-10 md:py-5 rounded-2xl shadow-xl active:scale-95 transition-all">
+                    <i class="fab fa-whatsapp text-xl md:text-2xl"></i>
+                    Konsultasi GRATIS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section-padding py-16 md:py-24 px-5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <h2 class="text-2xl md:text-4xl font-extrabold mb-4 px-2 leading-tight">Capek Jelasin Hal Yang Sama Terus?</h2>
+                <p class="text-slate-500 italic text-sm md:text-base">"Harga berapa?", "Menu apa?", "Detailnya gimana?"</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+                <div class="space-y-4 md:space-y-6" data-aos="fade-right">
+                    <div class="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+                        <h4 class="font-bold text-red-600 mb-4 italic flex items-center gap-2">
+                            <i class="fas fa-exclamation-circle"></i> Saat Sedang Sibuk:
+                        </h4>
+                        <ul class="space-y-4 text-slate-600 font-medium text-sm md:text-base">
+                            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400"><i class="fas fa-utensils"></i></span> Produksi / Masak</li>
+                            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400"><i class="fas fa-boxes"></i></span> Handle Orderan</li>
+                            <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400"><i class="fas fa-hard-hat"></i></span> Kerja di Lapangan</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 p-6 md:p-8 rounded-[2rem] border border-red-100">
+                        <h4 class="font-bold text-red-700 mb-4">Chat Masuk Tapi Banyak Yang:</h4>
+                        <ul class="space-y-4 text-red-800/80 font-medium text-sm md:text-base">
+                            <li class="flex items-center gap-3"><i class="fas fa-comment-slash text-red-400"></i> Cuma Tanya-tanya</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-times-circle text-red-400"></i> Tidak Jadi Beli</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-user-slash text-red-400"></i> Ghosting (Hilang)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-indigo-600 rounded-[2.5rem] p-8 md:p-12 text-white relative shadow-xl flex flex-col justify-between" data-aos="zoom-in">
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-6 italic">Dampaknya...</h3>
+                        <ul class="space-y-5 mb-8">
+                            <li class="flex items-start gap-4">
+                                <span class="bg-white/10 p-2 rounded-lg"><i class="fas fa-hourglass-half text-indigo-200"></i></span>
+                                <span class="text-sm md:text-base">Waktu berharga habis hanya untuk balas chat manual</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-white/10 p-2 rounded-lg"><i class="fas fa-battery-empty text-indigo-200"></i></span>
+                                <span class="text-sm md:text-base">Energi terkuras, tapi penjualan tidak meningkat signifikan</span>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-white/10 p-2 rounded-lg"><i class="fas fa-eye-slash text-indigo-200"></i></span>
+                                <span class="text-sm md:text-base">Bisnis terkesan kurang profesional dibanding kompetitor</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-5 md:p-6 bg-white/10 rounded-2xl border border-white/20 backdrop-blur-sm">
+                        <p class="text-xs md:text-sm font-semibold italic leading-relaxed">Ganti cara lama dengan Landing Page yang merangkum semua info bisnis Anda secara otomatis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solusi" class="py-16 md:py-24 px-5">
+        <div class="max-w-6xl mx-auto text-center" data-aos="fade-up">
+            <span class="text-indigo-600 font-bold uppercase tracking-widest text-[10px] md:text-xs">Solusi Cerdas</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold mt-4 mb-12 md:mb-16 leading-tight">Landing Page Sebagai <br class="md:hidden"><span class="text-gradient">“Salesman Online”</span> Anda</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="p-5 md:p-8 bg-white rounded-2xl md:rounded-[2rem] shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-10 h-10 md:w-14 md:h-14 neo-gradient rounded-xl flex items-center justify-center text-white mx-auto mb-4 md:mb-6 text-xl"><i class="fas fa-box"></i></div>
+                    <h3 class="font-bold text-xs md:text-base">Produk/Jasa</h3>
+                </div>
+                <div class="p-5 md:p-8 bg-white rounded-2xl md:rounded-[2rem] shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-10 h-10 md:w-14 md:h-14 neo-gradient rounded-xl flex items-center justify-center text-white mx-auto mb-4 md:mb-6 text-xl"><i class="fas fa-info-circle"></i></div>
+                    <h3 class="font-bold text-xs md:text-base">Detail Info</h3>
+                </div>
+                <div class="p-5 md:p-8 bg-white rounded-2xl md:rounded-[2rem] shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-10 h-10 md:w-14 md:h-14 neo-gradient rounded-xl flex items-center justify-center text-white mx-auto mb-4 md:mb-6 text-xl"><i class="fas fa-tags"></i></div>
+                    <h3 class="font-bold text-xs md:text-base">Harga Paket</h3>
+                </div>
+                <div class="p-5 md:p-8 bg-white rounded-2xl md:rounded-[2rem] shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-10 h-10 md:w-14 md:h-14 neo-gradient rounded-xl flex items-center justify-center text-white mx-auto mb-4 md:mb-6 text-xl"><i class="fas fa-shopping-cart"></i></div>
+                    <h3 class="font-bold text-xs md:text-base">Cara Order</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefit Section -->
+    <section id="benefit" class="py-16 md:py-24 px-5 bg-indigo-900 text-white rounded-[2.5rem] md:rounded-[4rem] mx-4 md:mx-10 my-10 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <h2 class="text-2xl md:text-4xl font-extrabold mb-4">Benefit Untuk Anda 🎯</h2>
+                <p class="text-indigo-200 text-sm md:text-base">Fokus besarkan bisnis, biar web yang urus informasi.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-coffee text-indigo-300"></i></div>
+                    <h4 class="font-bold text-sm md:text-base leading-snug text-indigo-50">Tidak perlu jelasin manual berulang-ulang</h4>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-award text-indigo-300"></i></div>
+                    <h4 class="font-bold text-sm md:text-base leading-snug text-indigo-50">Branding bisnis terlihat premium & pro</h4>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-lightbulb text-indigo-300"></i></div>
+                    <h4 class="font-bold text-sm md:text-base leading-snug text-indigo-50">Pembeli lebih cepat percaya untuk transfer</h4>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/10" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fas fa-rocket text-indigo-300"></i></div>
+                    <h4 class="font-bold text-sm md:text-base leading-snug text-indigo-50">Meningkatkan peluang closing otomatis</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding py-16 md:py-24 px-5 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-indigo-600 font-bold uppercase tracking-widest text-xs">Pilihan Investasi Bisnis</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-4 mb-6 leading-tight">Pilih Paket Yang <br class="hidden md:block"> Sesuai Kebutuhan Anda</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Mulai branding profesional sekarang. Semua paket sudah termasuk optimasi mobile dan integrasi WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Paket Basic -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="font-bold text-green-600 uppercase tracking-widest text-[10px]">Paket Basic</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-slate-900 mb-2">Rp199k<span class="text-sm text-slate-400 font-normal"> / tahun</span></h3>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed italic">👉 Cocok untuk yang baru mulai & ingin coba dulu</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Yang Anda dapatkan:</p>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> 1 landing page sederhana (template)</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Struktur dasar (headline, deskripsi, CTA)</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Integrasi tombol WhatsApp</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> Mobile friendly (bisa dibuka di HP)</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-green-500 mt-1"></i> 1x revisi</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 mb-8">
+                            <p class="text-[10px] text-slate-500 leading-relaxed font-medium">Catatan: Desain masih standar, sangat cocok untuk penggunaan awal / testing.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-10">
+                        <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20ingin%20tanya%20detail%20tentang%20Paket%20Basic%20(199rb).%20Mohon%20infonya%20ya%20kak%20%F0%9F%98%8A" 
+                           class="block w-full border-2 border-slate-200 text-slate-600 hover:bg-slate-50 text-center py-4 rounded-2xl font-bold transition-all text-sm uppercase tracking-wide">
+                            Tanya Detail Paket
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Paket Professional -->
+                <div class="bg-white rounded-[2.5rem] border-2 border-indigo-500 shadow-2xl scale-105 relative z-10 flex flex-col overflow-hidden" data-aos="zoom-in">
+                    <div class="bg-indigo-500 text-white text-center py-2 text-[10px] font-black uppercase tracking-widest">
+                        ⭐ PALING DIREKOMENDASIKAN ⭐
+                    </div>
+                    <div class="p-8 md:p-10 flex-grow">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                            <span class="font-bold text-blue-600 uppercase tracking-widest text-[10px]">Paket Professional</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-indigo-600 mb-2">Rp499k<span class="text-sm text-slate-400 font-normal"> / tahun</span></h3>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed italic">👉 Untuk bisnis yang ingin terlihat pro & lebih mudah closing.</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Yang Anda dapatkan:</p>
+                            <ul class="space-y-3 text-sm text-slate-700 font-medium">
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> 1 landing page desain lebih rapi & pro</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> Bantuan copywriting (kalimat jualan)</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> Struktur Lengkap (Problem, Solusi, Benefit)</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> Integrasi WA langsung ke pelanggan</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-indigo-500 mt-1"></i> 2x revisi & Prioritas pengerjaan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 mb-8">
+                            <p class="text-[10px] text-indigo-700 leading-relaxed font-bold italic">“Paket ini paling banyak dipilih karena sudah lengkap untuk langsung digunakan jualan”</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-10">
+                        <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20tertarik%20dengan%20Paket%20Professional%20(499rb).%20Boleh%20tanya-tanya%20detailnya%20kak?%20Terima%20kasih%20%F0%9F%99%8F" 
+                           class="block w-full neo-gradient text-white text-center py-4 rounded-2xl font-black shadow-lg hover:scale-105 transition-all text-sm uppercase tracking-wide">
+                            Ambil Paket Pro
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Paket Ultimate -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-8 md:p-10 flex-grow">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="font-bold text-red-600 uppercase tracking-widest text-[10px]">Paket Ultimate</span>
+                        </div>
+                        <h3 class="text-4xl font-black text-slate-900 mb-2">Rp999k<span class="text-sm text-slate-400 font-normal"> / tahun</span></h3>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed italic">👉 Untuk bisnis yang ingin tampil premium & maksimal</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Yang Anda dapatkan:</p>
+                            <ul class="space-y-3 text-sm text-slate-600">
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-red-500 mt-1"></i> Desain lebih custom & elegan</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-red-500 mt-1"></i> Copywriting lebih dipoles & menjual</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-red-500 mt-1"></i> Struktur lebih lengkap & persuasif</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-red-500 mt-1"></i> 3x revisi & Prioritas utama</li>
+                                <li class="flex items-start gap-3"><i class="fas fa-check-circle text-red-500 mt-1"></i> Konsultasi ringan strategi konten</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 mb-8">
+                            <p class="text-[10px] text-red-700 leading-relaxed font-medium">Cocok untuk bisnis yang ingin naik level dan branding eksklusif.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-10">
+                        <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20mau%20tanya%20detail%20Paket%20Ultimate%20(999rb)%20biar%20bisnis%20saya%20naik%20level.%20Mohon%20bantuannya%20ya%20kak!%20%E2%9C%A8" 
+                           class="block w-full border-2 border-red-200 text-red-600 hover:bg-red-50 text-center py-4 rounded-2xl font-bold transition-all text-sm uppercase tracking-wide">
+                            Tanya Detail Ultimate
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="testimonials" class="py-16 md:py-24 px-5 overflow-hidden bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-indigo-600 font-bold uppercase tracking-widest text-xs">Apa Kata Mereka?</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-4 mb-6 leading-tight">Testimoni WhatsApp <br class="hidden md:block"> Pelanggan Puas</h2>
+                <p class="text-slate-500">Bukti nyata hasil kerja kami membantu ribuan UMKM Indonesia. Klik gambar untuk memperbesar.</p>
+            </div>
+
+            <!-- Swiper Carousel -->
+            <div class="swiper testimonialSwiper pb-12" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide p-2">
+                        <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-sm">
+                            <img src="https://i.ibb.co.com/fdDc7cjw/Chat-GPT-Image-May-8-2026-10-14-03-AM.png" 
+                                 alt="Testimoni WA 1" 
+                                 class="w-full h-auto rounded-2xl testimonial-img"
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide p-2">
+                        <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-sm">
+                            <img src="https://i.ibb.co.com/KgdVDzP/Chat-GPT-Image-May-8-2026-10-28-42-AM.png" 
+                                 alt="Testimoni WA 2" 
+                                 class="w-full h-auto rounded-2xl testimonial-img"
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide p-2">
+                        <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-sm">
+                            <img src="https://i.ibb.co.com/mr8kvqw7/Chat-GPT-Image-May-8-2026-09-54-06-AM.png" 
+                                 alt="Testimoni WA 3" 
+                                 class="w-full h-auto rounded-2xl testimonial-img"
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide p-2">
+                        <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-sm">
+                            <img src="https://i.ibb.co.com/DPzS1b0d/Chat-GPT-Image-May-8-2026-10-00-17-AM.png" 
+                                 alt="Testimoni WA 4" 
+                                 class="w-full h-auto rounded-2xl testimonial-img"
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide p-2">
+                        <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-sm">
+                            <img src="https://i.ibb.co.com/93vR17kh/Chat-GPT-Image-May-8-2026-10-13-49-AM.png" 
+                                 alt="Testimoni WA 5" 
+                                 class="w-full h-auto rounded-2xl testimonial-img"
+                                 onclick="openImageModal(this.src)">
+                        </div>
+                    </div>
+                </div>
+                <!-- Swiper Navigation -->
+                <div class="swiper-pagination mt-8"></div>
+                <div class="hidden md:block">
+                    <div class="swiper-button-next !text-indigo-600"></div>
+                    <div class="swiper-button-prev !text-indigo-600"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 md:py-24 px-5">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-8 md:mb-12 text-center" data-aos="fade-up">FAQ ❓</h2>
+            <div class="space-y-3">
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Apa itu landing page?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Landing page adalah halaman khusus untuk menampilkan produk atau jasa Anda secara lengkap dalam satu halaman.
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Apakah cocok untuk bisnis saya?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Cocok untuk pemilik semua bisnis yang ingin jualan lebih rapi, sering menjawab pertanyaan yang sama, terlihat profesional, dan lebih mudah closing tanpa ribet.<br><br>
+                        • UMKM kuliner<br>
+                        • Jasa lokal<br>
+                        • Online shop<br>
+                        dll
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Saya tidak mengerti teknis, apakah tetap bisa?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Tenang kak 😊<br>
+                        Kami bantu dari awal sampai jadi. Anda hanya perlu memberikan informasi bisnis, sisanya kami yang handle.
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Berapa lama prosesnya?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Rata-rata 1–3 hari kerja (tergantung data & revisi dari Anda).
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Apakah bisa revisi?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Bisa kak 😊<br>
+                        Kami menyediakan revisi agar hasil sesuai dengan kebutuhan bisnis Anda.
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Bagaimana cara order?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Mudah:<br>
+                        1. Klik tombol WhatsApp<br>
+                        2. Konsultasi kebutuhan<br>
+                        3. Kirim data bisnis<br>
+                        4. Kami proses pengerjaan
+                    </div>
+                </details>
+
+                <details class="group faq-card border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden" data-aos="fade-up">
+                    <summary class="flex justify-between items-center font-bold p-5 md:p-6 cursor-pointer list-none text-slate-800 text-sm md:text-base">
+                        Apakah benar bisa membantu closing?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-5 md:p-6 pt-0 text-slate-500 text-xs md:text-sm leading-relaxed border-t border-slate-50">
+                        Landing page membantu pelanggan lebih mudah memahami bisnis Anda. Dengan informasi yang jelas & tampilan profesional, peluang closing biasanya jadi lebih tinggi.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-10 bg-slate-900 text-white rounded-t-[3rem] md:rounded-t-[5rem] px-5 text-center">
+        <div class="max-w-5xl mx-auto">
+            <h3 class="text-lg md:text-2xl font-bold mb-6 italic px-4">Branding Profesional Adalah Investasi Terbaik Untuk Bisnis Anda.</h3>
+            
+            <a href="https://wa.me/6285230886355?text=Halo%20JasaPagePro,%20saya%20siap%20punyu%20landing%20page%20hari%20ini!" 
+               class="inline-block bg-white text-slate-900 text-sm md:text-lg font-black px-8 py-4 md:px-12 md:py-5 rounded-2xl hover:bg-indigo-50 active:scale-95 transition-all mb-16 shadow-2xl">
+                Daftar Sekarang Juga
+            </a>
+            
+            <div class="pt-10 border-t border-white/10 flex flex-col items-center gap-6">
+                <div class="text-2xl font-black italic">JasaPagePro<span class="text-pink-500">.</span></div>
+                <div class="flex gap-6 text-slate-500 text-xl">
+                    <i class="fab fa-instagram hover:text-white transition-colors cursor-pointer"></i>
+                    <i class="fab fa-tiktok hover:text-white transition-colors cursor-pointer"></i>
+                    <i class="fab fa-whatsapp hover:text-white transition-colors cursor-pointer"></i>
+                </div>
+                <p class="text-slate-600 text-[10px] uppercase tracking-widest">&copy; 2024 JasaPagePro - Made for UMKM Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 30
+        });
+
+        // Swiper Initialization
+        const swiper = new Swiper('.testimonialSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
+        });
+
+        // Image Lightbox Logic
+        function openImageModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('animate__zoomOut');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex', 'animate__zoomOut');
+                document.body.style.overflow = ''; // Enable scroll
+            }, 300);
+        }
+
+        // Pop-up Trigger (3 seconds delay)
+        window.onload = function() {
+            setTimeout(() => {
+                const modal = document.getElementById('promoModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }, 3000);
+        };
+
+        function closeModal() {
+            const modal = document.getElementById('promoModal');
+            modal.classList.add('animate__zoomOut');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex', 'animate__zoomOut');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
